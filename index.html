@@ -1,0 +1,176 @@
+<!doctype html>
+<html>
+  <head>
+    <title>ToDo List</title>
+    <style>
+      /* Styling the whole page*/
+      body {
+        font-family: Arial, sans-serif;
+        padding: 30px;
+
+        font-size: 18px;
+      }
+
+      /*   Container for todo list */
+      #todo-container {
+        width: 400px;
+        border: solid 2px black;
+        padding: 20px;
+
+        border-radius: 10px;
+      }
+
+      /* Inputbox for entering new tasks */
+      #task-input {
+        width: 80%;
+        padding: 10px;
+
+        font-size: 16px;
+        border-radius: 5px;
+        border: 1px solid lightgray;
+      }
+
+      /* Button to   add a new task */
+      #add-task {
+        padding: 10px 15px;
+        font-size: 16px;
+        margin-left: 5px;
+        cursor: pointer;
+        background-color: green;
+        color: white;
+
+        border: none;
+        border-radius: 5px;
+      }
+
+      /* Remove defaultlist styling */
+      ul {
+        list-style: none;
+        padding-left: 0;
+        margin-top: 20px;
+      }
+
+      /* Individual task item style */
+      li {
+        margin: 15px 0;
+        font-size: 16px;
+        padding: 10px;
+        border: 1px solid lightgray;
+        border-radius: 8px;
+      }
+
+      /* Style forcompleted tasks  */
+      .completed {
+        text-decoration: line-through;
+      }
+
+      /* Container for task buttons (Edit and Remov) */
+      .task-buttons {
+        margin-top: 10px;
+      }
+
+      /* Styling for  Edit and Remove buttons */
+      .edit-btn,
+      .remove-btn {
+        background-color: red;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        margin-right: 10px;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+
+      /* Layout for each task row with checkbox and text */
+      .task-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap; /* allows items  to wrap on small screens */
+      }
+
+      /* Text of task */
+      .task-text {
+        margin-left: 10px;
+        font-size: 16px;
+        max-width: calc(100% - 30px); /* keeps text inside container */
+        word-break: break-word; /* wrap long words to next  line */
+      }
+    </style>
+  </head>
+  <body>
+    <h2>To-Do List</h2>
+    <div id="todo-container">
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        "
+      >
+        <input type="text" id="task-input" placeholder="Enter new task" />
+        <button class="add-btn" id="add-task">Add Task</button>
+      </div>
+      <ul id="task-list">
+        <!-- New tasks will appear here    -->
+      </ul>
+    </div>
+
+    <script>
+      const taskInput = document.getElementById("task-input");
+      const addTaskBtn = document.getElementById("add-task");
+      const taskList = document.getElementById("task-list");
+
+      // Addnew task when "Add  Task" button is clicked
+      addTaskBtn.addEventListener("click", () => {
+        const taskText = taskInput.value.trim();
+        if (taskText === "") return;
+
+        const li = document.createElement("li");
+        li.innerHTML = `
+        <div class="task-row">
+          <input type="checkbox" class="task-checkbox">
+          <span class="task-text">${taskText}</span>
+        </div>
+        <div class="task-buttons">
+          <button class="edit-btn">Edit</button>
+          <button class="remove-btn">Remove</button>
+        </div>
+      `;
+        taskList.appendChild(li);
+        taskInput.value = "";
+      });
+
+      // Handle clicks for Edit,Remove, and  Checkbox using event delegation
+      taskList.addEventListener("click", (e) => {
+        const target = e.target;
+        const li = target.closest("li");
+        if (!li) return;
+
+        // Remove the clickedtask
+
+        if (target.classList.contains("remove-btn")) {
+          li.remove();
+        }
+
+        // Edit the clicked task
+        if (target.classList.contains("edit-btn")) {
+          const taskSpan = li.querySelector(".task-text");
+          const newTask = prompt("Edit task:", taskSpan.textContent);
+          if (newTask !== null && newTask.trim() !== "") {
+            taskSpan.textContent = newTask.trim();
+          }
+        }
+
+        // Toggle completed style when checkbox  is clicked
+        if (target.classList.contains("task-checkbox")) {
+          const taskSpan = li.querySelector(".task-text");
+          if (target.checked) {
+            taskSpan.classList.add("completed");
+          } else {
+            taskSpan.classList.remove("completed");
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
